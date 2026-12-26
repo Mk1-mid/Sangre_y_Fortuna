@@ -1,6 +1,6 @@
 # Sangre por Fortuna
 
-Juego de gestión de una escuela de gladiadores y combate autónomo en tiempo real. La rama `godot` contiene la migración a Godot 4.8 y GDScript. La versión 1.0 sigue en desarrollo.
+Juego de gestión de una escuela de gladiadores y combate autónomo en tiempo real. El desarrollo principal continúa en `main` con Godot 4.8 y GDScript. La versión 1.0 sigue en desarrollo.
 
 ## Jugar en PC
 
