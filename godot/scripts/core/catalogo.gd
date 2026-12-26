@@ -1,0 +1,77 @@
+extends RefCounted
+
+# Datos de store.py, misiones.py y events.py, en el orden original.
+const ITEMS: Array = [
+	["1","Daga Oxidada",50,1],
+	["2","Lanza Corta",75,1],
+	["3","Espada Corta",150,2],
+	["4","Tridente Romano",180,2],
+	["5","Martillo de Guerra",200,2],
+	["6","Espada Gladius",350,3],
+	["7","Gladius Imperial",450,3],
+	["8","Hacha Doble",420,3],
+	["9","Espada Ridius",300,4],
+	["10","Espada de Marte",900,4],
+	["11","Tridente Neptuno",850,4],
+	["12","Lanza del Destino",800,4],
+	["13","Hacha de Pompeya",150,4],
+	["14","Ropa Harapienta",50,1],
+	["15","Cuero Endurecido",80,1],
+	["16","Cota Malla",150,1],
+	["17","Armadura Bronce",200,1],
+	["18","Peto Hierro",220,1],
+	["19","Escudo Imperial",200,1],
+	["20","Armadura Centurión",400,1],
+	["21","Coraza Reforzada",500,1],
+	["22","Armadura Espartana",300,1],
+	["23","Armadura Acorazada",350,1],
+	["24","Armadura Júpiter",900,1],
+	["25","Peto Divino",1000,1],
+	["26","Armadura Inmortal",1200,1],
+	["27","Curación Menor",30,1],
+	["28","Curación Mayor",60,1],
+	["29","Fuerza Temporal",50,1],
+	["30","Defensa Temporal",50,1],
+	["31","Velocidad Temporal",50,1]
+]
+
+const MIS: Array = [
+	["combate_1","Primer Paso","Gana tu primer combate en la arena"],
+	["combate_2","Sparring","Gana 3 combates consecutivos"],
+	["combate_3","Champion Local","Gana 10 combates"],
+	["nivel_1","Aprendiz","Alcanza nivel 3"],
+	["nivel_2","Veterano","Alcanza nivel 5"],
+	["dinero_1","Primeras Ganancias","Acumula 500g"],
+	["dinero_2","Hombre Acaudalado","Acumula 1000g"],
+	["items_1","Equipero","Compra 5 items"],
+	["items_2","Coleccionista","Compra 10 items diferentes"],
+	["cadena_gloria_1","La Gloria del Gladiador","Gana 5 combates en la arena legendaria"],
+	["cadena_gloria_2","Campeón Indiscutible","Gana 25 combates totales"],
+	["cadena_poder_1","Ascenso Inicial","Alcanza nivel 10"],
+	["cadena_poder_2","Leyenda Menor","Alcanza nivel 20"],
+	["cadena_dinero_1","Negociante","Acumula 5000g"],
+	["cadena_dinero_2","Magnate Romano","Acumula 15000g"],
+	["side_apuesta","La Apuesta del Ludópata","Gana 3 combates seguidos sin perder ninguno. Riesgo alto, recompensa mayor."],
+	["side_coleccionista","El Coleccionista","Equipa todos los items de Tier 2"],
+	["side_venganza","Venganza","Derrota al mismo tipo de enemigo que te ha ganado 3 veces"],
+	["side_ascetismo","La Vida Austera","Gana 5 combates sin comprar ningún item"],
+	["auto_primer_victima","¡Primer Golpe!","Gana tu primer combate (se activa automáticamente)"],
+	["auto_racha_10","Racha Ganadora (x10)","Gana 10 combates seguidos (se activa después de 5 victorias)"],
+	["auto_comeback","¡Comeback!","Gana después de 3 derrotas seguidas (se activa automáticamente)"],
+	["auto_nivel_up","¡Evolución!","Sube de nivel (se activa cada vez que subes)"]
+]
+
+const EV: Array = [
+	"Rumor de soborno",
+	"Mercader ambulante",
+	"Préstamo a patricio",
+	"Donación de admirador",
+	"Apuesta clandestina",
+	"Torneo clandestino",
+	"Desafío de patricio rival",
+	"Libertad del gladiador famoso",
+	"Reuniones de patricios",
+	"Epidemia menor",
+	"Patrocinio honorable",
+	"Penitencia pública"
+]

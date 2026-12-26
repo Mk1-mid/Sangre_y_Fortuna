@@ -1,0 +1,7 @@
+/_referencia_python/
+/.agents/
+/godot/.godot/
+/godot/build/
+/godot/android/build/
+*.keystore
+*.jks
