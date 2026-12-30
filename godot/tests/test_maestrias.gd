@@ -9,6 +9,7 @@ func _initialize() -> void:
 func probar() -> void:
 	quit(1)
 	var g: M.Gladiador = M.Gladiador.new({"nombre":"Velox","tipo":"Retiarius"})
+	g.aprendidas = preload("res://scripts/combat/habilidades.gd").originales(g.tipo)
 	g.arbol_talentos = {"fuerza":5,"resistencia":5,"agilidad":5,"tecnica":5}
 	var original: Dictionary = g.serializar()
 	var d: D = D.new(g,0,0,0)

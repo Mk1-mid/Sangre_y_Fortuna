@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/modelo_equipo.gd" id="1"]
+[ext_resource type="Resource" path="res://data/familias/espada_corta.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+familia = ExtResource("2")
+modelo = "Espada Corta"
+dano_propio = Vector3i(50, 50, 0)
+ranura = "weapon"
+empunadura = "una_mano"

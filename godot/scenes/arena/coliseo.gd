@@ -6,6 +6,12 @@ var tam: Vector2i
 var fondo: Texture2D
 var publico: Array[Texture2D] = []
 var entusiasmo: float = 0.0
+var duracion: float = 0.0
+
+func celebrar(segundos: float) -> void:
+	if segundos>=entusiasmo:
+		duracion=segundos
+		entusiasmo=segundos
 var centro: Vector2i
 var radio: Vector2i
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -55,6 +61,14 @@ func construir(dim: Vector2) -> void:
 				p.img.set_pixel(centro.x+lado*(interior-i-1),y,base.darkened(factor))
 		if dy < -radio.y+20:
 			p.img.fill_rect(Rect2i(centro.x-interior,y,interior*2,1),base.darkened(0.21))
+		# Luz desde la izquierda alta. Solo se hornea al construir el suelo.
+		for x: int in range(-interior,interior,4):
+			var uv: Vector2=Vector2(float(x)/radio.x,float(dy)/radio.y)
+			var luz: float=(uv+Vector2(0.23,0.18)).length_squared()
+			var suelo: Color=p.img.get_pixel(centro.x+x,y)
+			var iluminado: Color=suelo.lerp(Color("ffedbc"),maxf(0,0.32-luz*0.52))
+			iluminado=iluminado.lerp(Color("6b4037"),smoothstep(0.24,1.45,luz)*0.32)
+			p.img.fill_rect(Rect2i(centro.x+x,y,mini(4,interior-x),1),iluminado)
 	for j: int in range(2):
 		for x: int in range(-radio.x,radio.x):
 			var y: int = 29+j*9+int(0.00085*x*x+0.13*x)
@@ -148,12 +162,23 @@ func gradas(fase: int) -> Texture2D:
 				if animado: p.rect(px+lado*4,py-8,1,2,piel)
 	return ImageTexture.create_from_image(p.img)
 
-func dibujar(lienzo: CanvasItem, dim: Vector2, reloj: float) -> void:
+func dibujar(lienzo: CanvasItem, dim: Vector2, _reloj: float) -> void:
 	if not fondo or tam != Vector2i((dim/2).ceil())+Vector2i.ONE*MARGEN*2:
 		construir(dim)
 	var rect: Rect2 = Rect2(-Vector2.ONE*MARGEN*2,Vector2(tam)*2)
 	lienzo.draw_texture_rect(fondo,rect,false)
-	var fase: int = 1+int(reloj*8)%2 if entusiasmo > 0 else 0
-	lienzo.draw_texture_rect(publico[fase],rect,false,Color(0.82,0.79,0.75))
+	var tono: Color=Color(0.71,0.66,0.65,0.53)
+	if entusiasmo<=0:
+		lienzo.draw_texture_rect(publico[0],rect,false,tono)
+		return
+	# Desfase de las secciones de la grada, con costuras en píxeles enteros.
+	for i: int in 16:
+		var x: int=tam.x*i/16
+		var ancho_sector: int=tam.x*(i+1)/16-x
+		var edad: float=duracion-entusiasmo-absf(i-7.5)*0.04
+		var fase: int=1+int(edad*7)%2 if edad>=0 and entusiasmo>0.03*i else 0
+		var fuente: Rect2=Rect2(x,0,ancho_sector,tam.y)
+		var destino: Rect2=Rect2(rect.position+fuente.position*2,fuente.size*2)
+		lienzo.draw_texture_rect_region(publico[fase],destino,fuente,tono if fase==0 else Color(0.82,0.73,0.66,0.69))
 
 

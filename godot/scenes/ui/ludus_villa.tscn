@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/ludus_villa.gd" id="1"]
+
+[node name="Villa" type="Control"]
+custom_minimum_size = Vector2(0, 370)
+size_flags_vertical = 3
+script = ExtResource("1")

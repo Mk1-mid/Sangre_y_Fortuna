@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/modelo_equipo.gd" id="1"]
+[ext_resource type="Resource" path="res://data/familias/tridente.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+familia = ExtResource("2")
+modelo = "Tridente ligero"
+ranura = "weapon"
+empunadura = "una_mano"
+material = "hierro"
+dano_propio = Vector3i(0, 90, 10)

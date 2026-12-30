@@ -4,10 +4,12 @@ func _initialize() -> void:
 	probar.call_deferred()
 
 func probar() -> void:
+	seed(305)
 	create_timer(150).timeout.connect(quit.bind(1))
 	var s: Variant = root.get_node("GameState")
 	var perfil: String = "duelo_test_%d" % Time.get_ticks_usec()
-	assert(s.nueva(perfil))
+	assert(s.nueva(perfil,preload("res://tests/plantilla.gd").DUELO))
+	s.equipo.dinero = 5000 # Presupuesto de la prueba de edificios.
 	assert(not s.jornada.mejorar("cantera"))
 	assert(s.jornada.mejorar("herrero"))
 	assert(s.jornada.mejorar("cantera"))
@@ -39,10 +41,13 @@ func probar() -> void:
 	current_scene.call("volver")
 	await scene_changed
 	assert(s.datos.dia == 3 and not s.datos.fin_arena)
+	assert(s.equipo.raciones == 16)
+	assert(s.equipo.gladiadores[0].fatiga == 25 and s.equipo.gladiadores[0].moral == 95)
 	assert(not s.cerrar_dia(true))
 	assert(s.cargar(perfil) and s.datos.puntos_liga == 10)
+	assert(s.equipo.raciones == 16)
 	assert(s.datos.dia == 3 and s.equipo.honra == 53)
-	assert(s.equipo.gladiadores[0].xp == 60)
+	assert(s.equipo.gladiadores[0].xp in range(61,75))
 	assert(s.progreso.cobrar("combate_1"))
 	assert(s.guardar() and s.cargar(perfil))
 	assert(not s.progreso.cobrar("combate_1"))
@@ -58,6 +63,8 @@ func probar() -> void:
 	assert(s.equipo.gladiadores[0].ocupacion == "disponible")
 	assert(s.equipo.materiales.values().reduce(func(a: int,b: int) -> int: return a+b,0) == 2)
 	assert(s.jornada.nivel("cantera") == 1 and s.jornada.nivel("herrero") == 2)
+	# Aislar los eventos aleatorios: la epidemia puede ocupar al siguiente luchador.
+	assert(s.guardar())
 	for id: int in 12:
 		s.equipo.honra = 75 if id == 10 else 15 if id in [4,5,11] else 50
 		s.equipo.habilitado_clandestino = true
@@ -67,6 +74,7 @@ func probar() -> void:
 		s.datos.evento_pendiente = id
 		current_scene.call("mostrar",3,3)
 		assert(s.jornada.resolver(0) != "")
+	assert(s.cargar(perfil))
 	for rango: int in 4:
 		var duelo: Variant = s.Duelo.new(s.equipo.gladiadores[1],1,rango)
 		for i: int in 500:

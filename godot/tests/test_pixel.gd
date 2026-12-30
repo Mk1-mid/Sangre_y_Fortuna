@@ -19,7 +19,8 @@ func probar() -> void:
 		for pose: String in Arte.ESTADOS:
 			for fase: int in 4:
 				sprite.posar(pose,fase,"tridente",186,Vector2.RIGHT)
-				assert(sprite.cuerpo.texture.get_size() == Vector2(48,48))
+				assert(sprite.cuerpo.texture.get_size() == Vector2(96,96))
+				assert(sprite.cuerpo.texture.get_size()*sprite.cuerpo.scale == Vector2(48,48))
 				assert(sprite.escudo.texture and sprite.arma.texture)
 		var retrato: TextureRect = Arte.retrato(tipo[0])
 		sprite.posar("idle",0,"daga",90,Vector2.LEFT)
@@ -64,7 +65,7 @@ func probar() -> void:
 		arena.actualizar_arte()
 		await create_timer(0.35).timeout
 		await RenderingServer.frame_post_draw
-		assert(root.get_texture().get_image().save_png("res://../docs/arena_pixel.png") == OK)
+		assert(root.get_texture().get_image().save_png("res://../docs/capturas/arena_pixel.png") == OK)
 		s.duelo = null
 		s.perfil = "Ludus"
 		s.equipo = M.Equipo.new({"dinero":5000})
@@ -72,8 +73,9 @@ func probar() -> void:
 		s.equipo.gladiadores.append(M.Gladiador.new({"nombre":"Velox","tipo":"Retiarius"}))
 		change_scene_to_file("res://scenes/ui/main_hub.tscn")
 		await scene_changed
+		current_scene.call("mostrar",0,-4)
 		await create_timer(0.35).timeout
 		await RenderingServer.frame_post_draw
-		assert(root.get_texture().get_image().save_png("res://../docs/ludus_pixel.png") == OK)
+		assert(root.get_texture().get_image().save_png("res://../docs/capturas/ludus_pixel.png") == OK)
 	print("OK pixel art: 5 arquetipos, 6 estados, 8 armas, 3 formatos y seguimiento de cámara")
 	quit(0)

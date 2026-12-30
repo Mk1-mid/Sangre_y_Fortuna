@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/modelo_equipo.gd" id="1"]
+[ext_resource type="Resource" path="res://data/familias/lanza.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+familia = ExtResource("2")
+modelo = "Lanza de infantería"
+ranura = "weapon"
+empunadura = "versatil"
+material = "hierro"
+dano_propio = Vector3i(10, 80, 10)

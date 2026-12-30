@@ -8,11 +8,13 @@ func probar() -> void:
 	seed(7201)
 	var s: Variant = root.get_node("GameState")
 	var perfil: String = "jornada_test_%d" % Time.get_ticks_usec()
-	assert(s.nueva(perfil))
+	assert(s.nueva(perfil,preload("res://tests/plantilla.gd").DUELO))
+	s.equipo.dinero = 5000
 	assert(s.jornada.nobles.size() in [5,6,7])
 	for p: Dictionary in s.jornada.nobles:
 		assert(p.gladiadores.size() in [2,3,4])
 	assert(s.jornada.mejorar("herrero") and s.jornada.mejorar("cantera"))
+	s.equipo.gladiadores[1].xp = 60
 	assert(s.jornada.asignar("cantera",s.equipo.gladiadores[1],1))
 	s.equipo.prestamos_pendientes.append({"dias_restantes":1,"devuelve":650})
 	s.equipo.penitencia_fama_dias = 1
@@ -25,7 +27,12 @@ func probar() -> void:
 	assert(s.resumen.contains("Velox") and s.resumen.contains("+50") and s.resumen.contains("650"))
 	assert(s.cargar(perfil))
 	assert(s.equipo.gladiadores[1].ocupacion == "disponible")
+	assert(s.equipo.gladiadores[1].nivel == 2 and s.progreso.valor("auto_nivel_up") == 1)
 	assert(s.equipo.gladiadores[0].combates_perdidos == 1)
+	assert(s.equipo.gladiadores[0].moral == 59 and s.equipo.gladiadores[0].fatiga == 25)
+	assert(s.equipo.gladiadores[1].moral == 74 and s.equipo.gladiadores[1].fatiga == 15)
+	assert(s.equipo.gladiadores[0].hp_actual == 1 and s.equipo.gladiadores[0].estado == "herido")
+	assert(s.equipo.oro_ganado_acumulado == 200)
 	assert(s.equipo.prestamos_pendientes.is_empty() and s.equipo.penitencia_fama_dias == 0)
 	s.datos.evento_pendiente = 0
 	assert(not s.cerrar_dia(false))

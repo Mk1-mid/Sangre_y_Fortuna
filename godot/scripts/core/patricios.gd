@@ -26,7 +26,7 @@ static func completar(mundo: Dictionary, nivel: int) -> Array:
 		p.gladiadores = []
 		for i: int in randi_range(2,4):
 			var g: M.Gladiador = M.Gladiador.new({"nombre":nombres[i],"tipo":TIPOS.pick_random()})
-			var objetivo: int = maxi(1,nivel+randi_range(-1,1))
+			var objetivo: int = clampi(nivel+randi_range(-1,1),1,M.Gladiador.NIVEL_MAX)
 			while g.nivel < objetivo:
 				g.ganar_xp(g.xp_para_siguiente_nivel())
 			g.hp_actual = g.hp

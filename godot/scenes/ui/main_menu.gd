@@ -27,13 +27,14 @@ func _draw() -> void:
 		draw_rect(Rect2(x-22,y-2,44,4),Color("D9A441"))
 
 func _ready() -> void:
+	AudioManager.ambiente("villa")
 	resized.connect(queue_redraw)
 	UI.grano(self)
 	var centro: CenterContainer = CenterContainer.new()
 	add_child(centro)
 	centro.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var pila: VBoxContainer = VBoxContainer.new()
-	pila.add_theme_constant_override("separation",12)
+	pila.add_theme_constant_override("separation",20 if get_viewport_rect().size.y>=840 else 12)
 	centro.add_child(pila)
 	var marco: Control = Control.new()
 	marco.custom_minimum_size.y = 194
@@ -45,13 +46,14 @@ func _ready() -> void:
 	insignia.scale = Vector2.ONE*1.8
 	UI.respirar(insignia,2.3)
 	var titulo: Label = etiqueta(pila,"SANGRE POR FORTUNA",46)
+	titulo.theme_type_variation = &"Inscripcion"
 	titulo.add_theme_color_override("font_color",Color("D9A441"))
 	titulo.custom_minimum_size.x = 600
 	var ancho: CenterContainer = CenterContainer.new()
 	pila.add_child(ancho)
 	opciones = VBoxContainer.new()
 	opciones.custom_minimum_size.x = 420
-	opciones.add_theme_constant_override("separation",10)
+	opciones.add_theme_constant_override("separation",18 if get_viewport_rect().size.y>=840 else 10)
 	ancho.add_child(opciones)
 	aviso = etiqueta(pila,"",17)
 	aviso.custom_minimum_size.y = 26
@@ -72,9 +74,11 @@ func limpiar() -> void:
 		hijo.queue_free()
 	aviso.text = ""
 	UI.aparecer(opciones)
+	Mandos.preparar.call_deferred(opciones)
 
 func boton(valor: String, accion: Callable, p: Control = opciones) -> Button:
 	var b: Button = Button.new()
+	if p == opciones: b.theme_type_variation = &"Principal"
 	b.text = valor
 	b.clip_text = true
 	b.custom_minimum_size.y = 60
@@ -92,12 +96,19 @@ func inicio() -> void:
 	seguir.add_theme_stylebox_override("normal",theme.get_stylebox("pressed","Button"))
 	boton("Nueva partida",nueva)
 	boton("Cargar partida",cargar).disabled = perfil.is_empty()
+	boton("Opciones de audio",audio)
+	boton("Ajustes",preload("res://scenes/ui/ajustes.gd").abrir)
 	aviso.text = "Último ludus   ·   "+perfil if not perfil.is_empty() else "Crea tu primer ludus"
+
+func audio() -> void:
+	limpiar()
+	AudioManager.controles(opciones)
+	boton("Volver",inicio)
 
 func nueva() -> void:
 	limpiar()
 	var campo: LineEdit = LineEdit.new()
-	campo.placeholder_text = "Nombre del ludus"
+	campo.placeholder_text = "I   ·   Nombre del ludus"
 	campo.max_length = 36
 	campo.custom_minimum_size.y = 60
 	campo.add_theme_stylebox_override("normal",theme.get_stylebox("panel","Papiro"))
@@ -106,7 +117,7 @@ func nueva() -> void:
 	campo.add_theme_color_override("caret_color",Color("9E2A2B"))
 	opciones.add_child(campo)
 	campo.text_submitted.connect(func(s: String) -> void: entrar(s.strip_edges(),true))
-	boton("Fundar ludus",func() -> void: entrar(campo.text.strip_edges(),true))
+	boton("Crear gladiador",func() -> void: entrar(campo.text.strip_edges(),true))
 	boton("Volver",inicio)
 	campo.grab_focus()
 
@@ -125,6 +136,13 @@ func cargar() -> void:
 
 func entrar(nombre: String, crear: bool) -> void:
 	if entrando:
+		return
+	if crear:
+		var ruta: String = SaveManager.ruta(nombre)
+		if ruta=="" or FileAccess.file_exists(ruta):
+			aviso.text = "Elige un nombre válido y sin usar."
+			return
+		preload("res://scenes/ui/creador.gd").new().abrir(self,nombre,func() -> void: get_tree().change_scene_to_file("res://scenes/ui/main_hub.tscn"))
 		return
 	if not UI.abrir(nombre,crear):
 		aviso.text = "Elige un nombre válido y sin usar." if crear else "No se pudo leer la partida. Elige otra."

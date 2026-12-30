@@ -14,7 +14,7 @@ static func perfiles() -> Array[String]:
 static func ultima() -> String:
 	var cfg: ConfigFile = ConfigFile.new()
 	var lista: Array[String] = perfiles()
-	if cfg.load(AJUSTES) == OK:
+	if cfg.load("user://ultima_demo.cfg" if SaveManager.demo else AJUSTES) == OK:
 		var nombre: String = cfg.get_value("inicio","perfil","")
 		if nombre in lista:
 			return nombre
@@ -32,12 +32,14 @@ static func abrir(nombre: String, crear: bool) -> bool:
 	if nombre.is_empty():
 		return false
 	var ok: bool = GameState.nueva(nombre) if crear else GameState.cargar(nombre)
-	if ok:
-		var cfg: ConfigFile = ConfigFile.new()
-		cfg.set_value("inicio","perfil",nombre)
-		if cfg.save(AJUSTES) != OK:
-			push_warning("No se pudo recordar el último ludus")
+	if ok: recordar(nombre)
 	return ok
+
+static func recordar(nombre: String) -> void:
+	var cfg: ConfigFile = ConfigFile.new()
+	cfg.set_value("inicio","perfil",nombre)
+	if cfg.save("user://ultima_demo.cfg" if SaveManager.demo else AJUSTES) != OK:
+		push_warning("No se pudo recordar el último ludus")
 
 static func aparecer(control: Control) -> void:
 	control.modulate.a = 0.0

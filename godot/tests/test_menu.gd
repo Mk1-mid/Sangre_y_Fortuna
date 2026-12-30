@@ -3,11 +3,21 @@ extends SceneTree
 func _initialize() -> void:
 	probar.call_deferred()
 
+func foto(editor: Variant, nombre: String) -> void:
+	for i: int in 3: await process_frame
+	assert(editor.panel.size.x<=1600 and editor.panel.size.y<=900)
+	if "--captura" in OS.get_cmdline_user_args():
+		root.size = Vector2i(1280,720)
+		await create_timer(0.35).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://../docs/capturas/ally_"+nombre+".png")
+
 func probar() -> void:
-	create_timer(6).timeout.connect(quit.bind(1))
+	create_timer(20).timeout.connect(quit.bind(1))
 	var ruta: String = "res://scenes/ui/main_menu.tscn"
-	var nombre: String = "menu_test_%d" % Time.get_ticks_usec()
+	var nombre: String = "Ludus Aurelius %d" % Time.get_ticks_usec()
 	var archivo: String = root.get_node("SaveManager").ruta(nombre)
+	var aspecto_guardado: Dictionary = {}
 	var cfg: String = "user://ultimo_ludus.cfg"
 	var existe: bool = FileAccess.file_exists(cfg)
 	var anterior: PackedByteArray = FileAccess.get_file_as_bytes(cfg) if existe else PackedByteArray()
@@ -22,6 +32,17 @@ func probar() -> void:
 				menu.opciones.get_child(1).pressed.emit()
 				menu.opciones.get_child(0).text = nombre
 				menu.opciones.get_child(1).pressed.emit()
+				var creador: Variant = root.get_node("Mandos").editor
+				creador.azar()
+				creador.entrada.text = "José"
+				creador.cambiar("marca")
+				aspecto_guardado=creador.ficha.aspecto.duplicate()
+				await foto(creador,"aspecto")
+				creador.confirmar()
+				creador.azar()
+				creador.seleccionar(3)
+				await foto(creador,"clases")
+				creador.confirmar()
 			1:
 				menu.opciones.get_child(2).pressed.emit()
 				var lista: Node = menu.opciones.get_child(0).get_child(0)
@@ -34,6 +55,10 @@ func probar() -> void:
 				menu.opciones.get_child(0).pressed.emit()
 		await scene_changed
 		assert(current_scene.name == "MainHub")
+		var lista_actual: Array = root.get_node("GameState").equipo.gladiadores
+		assert(lista_actual.size()==1 and lista_actual[0].nombre=="José" and lista_actual[0].tipo=="Thraex")
+		for k: String in aspecto_guardado:
+			assert(int(lista_actual[0].carrera.aspecto[k])==aspecto_guardado[k])
 		assert(root.get_node("GameState").perfil == nombre)
 		await create_timer(0.22).timeout
 		assert(current_scene.get("columna").modulate.a == 1.0)

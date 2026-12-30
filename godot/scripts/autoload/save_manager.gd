@@ -1,7 +1,11 @@
 extends Node
 
 const Models = preload("res://scripts/core/models.gd")
-const DIRECTORIO: String = "user://data/saves"
+var demo: bool=OS.has_feature("demo") or "--demo" in OS.get_cmdline_user_args()
+var DIRECTORIO: String="user://data/demo" if demo else "user://data/saves"
+
+func fin_demo(dia: int) -> bool:
+	return demo and dia>10
 
 func ruta(usuario: String) -> String:
 	if not usuario.is_valid_filename() or usuario.strip_edges().is_empty():
@@ -58,6 +62,11 @@ func desde_json(texto: String) -> Models.Equipo:
 		return null
 	var base: Dictionary = Models.Gladiador.new().serializar()
 	var objetos: Dictionary = {"weapon": Models.Weapon.new().serializar(), "armor": Models.Armor.new().serializar()}
+	objetos.casco = objetos.armor
+	objetos.escudo = objetos.armor
+	objetos.izquierda = objetos.weapon
+	for lado: String in Models.Gladiador.EXTREMIDADES:
+		objetos[lado] = objetos.armor
 	for g: Variant in datos.gladiadores:
 		if not g is Dictionary or not g.has_all(["nombre", "tipo", "nivel", "xp", "hp", "hp_actual", "attack", "defense"]):
 			return null

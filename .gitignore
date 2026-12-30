@@ -1,6 +1,8 @@
 /_referencia_python/
 /.agents/
 /godot/.godot/
+/.audio_originales/
+/godot/export_credentials.cfg
 /godot/build/
 /godot/android/build/
 *.keystore

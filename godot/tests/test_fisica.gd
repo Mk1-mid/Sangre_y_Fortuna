@@ -40,6 +40,7 @@ func probar() -> void:
 	a.maquina.cambiar(E.GUARDIA,0.4)
 	motor.resolver(b,a)
 	assert(duelo.vida[0] == 100 and b.arma.consumido)
+	assert(duelo.critico_o_bloqueo)
 	a.frente = Vector2.LEFT
 	b.arma.consumido = false
 	motor.resolver(b,a)
@@ -70,6 +71,8 @@ func probar() -> void:
 	duelo = D.new(g,0,0,1)
 	assert(is_equal_approx(duelo.actores[0][2],23*1.24))
 	for ronda: int in 5:
+		# Cada duelo reproduce su propia secuencia, independiente de la duración del anterior.
+		seed(98762+ronda)
 		duelo = D.new(g,0,0,1)
 		motor = Manager.new()
 		root.add_child(motor)

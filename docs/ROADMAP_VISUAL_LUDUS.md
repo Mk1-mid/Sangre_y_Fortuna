@@ -1,6 +1,6 @@
 # Sangre por Fortuna — Ludus vivo y finca evolutiva
 
-**Estado** · Diseño para la próxima sesión. Empezar por el paso 1. La versión actual muestra prácticas individuales en las tarjetas de Barracas.
+**Estado** · Fases 1, 2 y 3 implementadas con arte provisional. Ver [villa inicial](capturas/villa_1280.png) y [villa con instalaciones](capturas/villa_1600.png). Barracas abre el patio compartido. Ver [16:9](capturas/patio_1280.png) y [pantalla alargada](capturas/patio_1600.png). La Enfermería muestra salud y acceso a pociones. El Herrero conecta mejoras y Mercado. Comprobar la navegación con `godot/tests/test_villa.gd`.
 
 **Objetivo** · Al entrar en LUDUS, el jugador reconoce su finca, distingue lo que ha construido y ve dónde entrenan sus gladiadores. La villa muestra el crecimiento de la propiedad. El patio muestra la vida de quienes la habitan.
 
@@ -33,7 +33,7 @@ Entrar desde Barracas o Entreno. Sustituir las miniaturas encerradas en tarjetas
 - Los heridos descansan sentados cerca de Enfermería. Quienes trabajan en Cantera, Granja o Aserradero figuran con su destino en la lista compacta y quedan fuera del patio. Excluir a los fallecidos.
 - Tocar al gladiador o elegirlo en la lista abre una ficha de pergamino lateral o inferior con estado, HP, XP, Equipo, Habilidades, Maestrías y Talentos. Reutilizar las acciones existentes.
 - La práctica ambiental es visual. Nunca debe otorgar XP, gastar stamina, causar heridas, activar recompensas ni avanzar el día. Distinguir las tareas asignadas de la práctica libre con un indicador de actividad real.
-- Reutilizar las poses de `godot/scenes/arena/legionario.gd` y aprovechar los tiempos de `godot/scenes/ui/practica.gd`. Retirar el recuadro y su fondo de ladrillos al integrar el patio.
+- El patio usa las poses de `godot/scenes/arena/legionario.gd` y una pose sentada. Con dos alumnos se alternan 10 segundos de sparring y 10 segundos de práctica en postes. Con más alumnos, la primera pareja ocupa el centro y los demás usan postes. Ejecutar `godot/tests/test_patio.gd` para comprobar selección, estados e integridad de la partida.
 
 ## 3. Mejoras propuestas
 
@@ -53,10 +53,35 @@ Entrar desde Barracas o Entreno. Sustituir las miniaturas encerradas en tarjetas
 
 1. **Villa navegable.** Crear `ludus_villa.tscn`, conectarla a LUDUS y enlazar los menús actuales con edificios provisionales. Hasta completar el patio, Barracas abre la gestión existente. Probar una partida nueva y otra avanzada, comprobar los solares bloqueados y volver desde cada edificio.
 2. **Patio vivo.** Crear `ludus_barracas.tscn` y sustituir los recuadros por el espacio común. Probar la plantilla vacía, un luchador, varios, heridos y trabajadores. Verificar que observar el patio no modifica la partida.
-3. **Evolución y ambiente.** Completar variantes de edificios, humo, polvo y reacciones. Verificar que las mejoras persisten tras guardar y cargar. Revisar el encuadre en pantalla panorámica y el rendimiento en Android.
+3. **Evolución y ambiente.** La forja anima humo y luz. Las fachadas añaden refuerzos, piedra, mármol y estandartes según su nivel. Cada parcela con personal muestra un carro y el número de trabajadores asignados. En el patio, los pasos y golpes levantan polvo de 1–2 px y los postes vibran y sueltan chispas durante 0,2 s. Verificar que las mejoras persisten tras guardar y cargar. Revisar el encuadre en pantalla panorámica y el rendimiento en Android.
 4. **Pulido de la versión 1.0.** Incorporar música original por contexto, revisar el balance con partidas de prueba y documentar cualquier ajuste antes de modificar fórmulas. Exportar una APK e instalarla en un dispositivo Android. Comprobar controles táctiles, fluidez, pausa y reanudación, guardado y carga. Recorrer en PC y Android el ciclo de preparación, combate, recompensa, avance de un único día y regreso a la villa.
 
 En cada entrega ejecutar `./probar.ps1` sin modificarlo y las pruebas visuales de `godot/tests/test_pixel.gd`. Añadir pruebas específicas de navegación y estados del patio. Revisar capturas de villa y patio.
+
+### Mercado y Equipo · implementado
+
+[Catálogo completo de 38 objetos y cobertura por clase](CATALOGO.md). Los siete objetos nuevos completan los cuatro tiers de cascos y escudos y el tridente T3.
+
+El [Mercado](capturas/mercado.png) y el [Inventario](capturas/inventario.png) muestran iconos, clases compatibles y niveles de Herrero. El filtro por clase permite comparar piezas. La restricción se aplica al equipar en ambos accesos. Se puede comprar para otro gladiador.
+
+| Arquetipo | Armas | Escudo |
+| --- | --- | --- |
+| Murmillo y Secutor | Daga, espada corta y larga, gladius, martillo y ambas hachas | Sí, salvo con Hacha Doble |
+| Retiarius | Daga y tridente | No |
+| Thraex | Daga, espada corta, gladius y Hacha de Pompeya | Sí |
+| Hoplomachus | Daga, espada corta, gladius y lanza | Sí |
+
+- El Hacha Doble (8) ocupa dos manos. Devuelve el escudo al inventario conservando la pieza serializada en reservas. Para volver a usar escudo hay que cambiar o quitar el arma. El Hacha de Pompeya (13) ocupa una mano.
+- La [ficha de equipo](capturas/equipo.png) usa cuatro ranuras. La clave histórica `armor` conserva el torso. En partidas antiguas, el Escudo Imperial (19) pasa a `escudo` y la antigua Armadura Espartana (22) a `casco` con el nombre Casco corintio. Las demás armaduras permanecen en el torso. Las piezas conocidas incompatibles vuelven al inventario al cargar. Los objetos externos quedan protegidos.
+- Frente a la referencia Python, defensa, peso y HP adicionales suman las tres piezas antes de aplicar las fórmulas existentes. Los precios y atributos individuales se conservan. Los indicadores T1–T4 usan el tier original de armas. En [armaduras](capturas/armaduras.png) son categorías explícitas de cada pieza, alineadas con el requisito de Herrero.
+- La [Arena](capturas/arena_equipo.png) muestra el equipo del gladiador del jugador. Los rivales generados por arquetipo conservan su aspecto base. Ejecutar `godot/tests/test_ranuras.gd` para comprobar migración, reservas, filtros y capas visuales.
+
+### Pulido de la 1.0
+
+- El Hacha de Pompeya cuesta 800 de oro antes de aplicar la honra. Todas las protecciones requieren el nivel del tier al comprar. La venta y el uso de piezas previas siguen disponibles.
+- Barracas muestra dos plazas por litera a partir de la capacidad guardada. Para capacidades impares muestra directamente las plazas.
+- Música de villa y arena y efectos de golpe, bloqueo, chispas, compra y cambio de día conectados. Volumen y silencio en el menú de inicio y en Partidas.
+- [Preset y guía Android](ANDROID.md). APK de depuración ARM64 generada y firma verificada. Queda pendiente la validación en dispositivo físico.
 
 ### Alcance de la versión 1.0
 

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/modelo_equipo.gd" id="1"]
+[ext_resource type="Resource" path="res://data/familias/armor.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+familia = ExtResource("2")
+modelo = "Ropa Harapienta"
+ranura = "armor"
+empunadura = "ninguna"

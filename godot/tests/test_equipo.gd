@@ -19,7 +19,8 @@ func prueba() -> void:
 	var s: Variant = root.get_node("GameState")
 	var perfil: String = "equipo_test_%d" % Time.get_ticks_usec()
 	var cfg: String = "user://"+perfil+".cfg"
-	assert(s.nueva(perfil))
+	assert(s.nueva(perfil,preload("res://tests/plantilla.gd").DUELO))
+	s.equipo.dinero = 5000
 	assert(s.jornada.mejorar("herrero"))
 	assert(s.comerciar(C.ITEMS[3],false))
 	var hub: Variant = load("res://scenes/ui/main_hub.tscn").instantiate()
@@ -45,6 +46,7 @@ func prueba() -> void:
 	hub.usar(g,"27",false)
 	assert(g.hp_actual == g.hp and s.datos.inventario["27"] == 0)
 	hub.usar(g,"29",false)
+	g.aprendidas = preload("res://scripts/combat/habilidades.gd").originales(g.tipo)
 	hub.ver(1,-3)
 	pulsar(hub,"Equipada")
 	await process_frame

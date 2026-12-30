@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/modelo_equipo.gd" id="1"]
+[ext_resource type="Resource" path="res://data/familias/espada_corta.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+familia = ExtResource("2")
+modelo = "Khopesh Egipcio"
+ranura = "weapon"
+empunadura = "una_mano"
+procedencia = "Egipto"
+calidad = "historica"
+material = "acero"
+dano_propio = Vector3i(75, 15, 10)

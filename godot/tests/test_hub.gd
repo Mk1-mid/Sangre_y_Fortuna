@@ -11,12 +11,12 @@ func comprobar() -> void:
 	root.add_child(hub)
 	var estado: Variant = root.get_node("GameState")
 	var nombre: String = "prueba_hub_%d" % Time.get_ticks_usec()
-	assert(estado.nueva(nombre))
-	assert(not estado.nueva(nombre))
+	assert(estado.nueva(nombre,preload("res://tests/plantilla.gd").DUELO))
+	assert(not estado.nueva(nombre,preload("res://tests/plantilla.gd").DUELO))
 	var item: Array = hub.C.ITEMS[0]
 	assert(estado.comerciar(item,false))
-	assert(estado.cargar(nombre) and estado.equipo.dinero == 4950)
-	assert(estado.comerciar(item,true) and estado.equipo.dinero == 4975)
+	assert(estado.cargar(nombre) and estado.equipo.dinero == 550)
+	assert(estado.comerciar(item,true) and estado.equipo.dinero == 575)
 	assert(not estado.comerciar(item,true))
 	hub.ficha(0)
 	for t: int in 5:
